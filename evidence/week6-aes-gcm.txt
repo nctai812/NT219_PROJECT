@@ -1,0 +1,65 @@
+﻿# WEEK 6 - AES-256-GCM
+
+**Project:** SecureMart
+**Branch:** feat/aes-gcm
+
+## 1. Implementation
+
+- Implemented AES-256-GCM using Node.js built-in crypto module.
+- Encryption key: 32 bytes, loaded from `DATA_ENCRYPTION_KEY`.
+- IV: 12 bytes, generated randomly for each encryption.
+- Authentication Tag: 16 bytes.
+- Ciphertext, IV and Authentication Tag are encoded in Base64.
+- Integrated encryption into order creation and decryption into order retrieval.
+- Sensitive fields: `shippingAddress` and `phone`.
+
+## 2. Test Results
+
+**Test 1: Encrypt and decrypt**
+PASS: Round-trip
+
+**Test 2: Random IV**
+PASS: Different ciphertext for the same plaintext.
+
+**Test 3: Tampered ciphertext**
+PASS: Tampered ciphertext rejected.
+
+**Test 4: Tampered authentication tag**
+PASS: Tampered authentication tag rejected.
+
+**Test 5: Wrong key**
+PASS: Wrong key rejected.
+
+**Test 6: Database encryption verification**
+PASS: All 6 encryption-related fields (ciphertext, IV and authentication tag for both address and phone) were non-NULL.
+
+**Test 7: Order creation**
+PASS: Order created successfully with encrypted sensitive fields.
+
+**Test 8: Order retrieval by owner**
+PASS: Alice retrieved her own order and received decrypted address and phone.
+
+**Test 9: Unauthorized order access**
+PASS: Bob received `404 Order not found` when attempting to access Alice's order.
+
+**Test 10: TypeScript build**
+PASS: `npm run build`
+
+## 3. Overall Result
+
+All 5 standalone AES-GCM tests passed using:
+
+`npm test`
+
+API integration tests also passed for order creation, database encryption, decryption and ownership verification.
+
+## 4. Completion Status
+
+- [x] Database migration.
+- [x] Integration with order creation and retrieval.
+- [x] Database ciphertext field verification.
+- [x] AES-GCM standalone tests.
+- [x] API integration tests.
+- [x] Documentation and evidence update.
+
+**Status: Week 6 implementation and integration tests completed.**

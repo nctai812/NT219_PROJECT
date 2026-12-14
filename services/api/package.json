@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "tsx watch --env-file=../../.env src/index.ts",
-    "build": "tsc",
-    "typecheck": "tsc --noEmit"
-  },
+ "scripts": {
+  "test": "tsx --env-file=../../.env scripts/test-aes.ts",
+  "dev": "tsx watch --env-file=../../.env src/index.ts",
+  "build": "tsc",
+  "typecheck": "tsc --noEmit"
+},
   "keywords": [],
   "author": "TaiNguyen",
   "license": "ISC",

@@ -22,3 +22,6 @@ docs/KienThucTongHop/
 
 services/api/keys/
 *.pem
+
+# Database backup
+securemart_pgdata_backup.tar.gz
